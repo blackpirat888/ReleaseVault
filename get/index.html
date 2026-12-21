@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get ReleaseVault (iOS &amp; Android) — Colibri Labs</title>
+  <link rel="canonical" href="https://blackpirat888.github.io/ReleaseVault/get/">
+  <style>
+    body{margin:0;background:#060808;color:#f3f2e9;font:16px/1.55 system-ui,-apple-system,sans-serif}
+    .wrap{width:min(780px,calc(100% - 32px));margin:0 auto;padding:28px 0}
+    .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(229,193,88,.25)}
+    .pill{display:inline-block;padding:6px 13px;border-radius:999px;border:1px solid rgba(229,193,88,.35);color:#f6df96;text-decoration:none;font-size:13px;font-weight:700}
+    .card{background:#0d1211;border:1px solid rgba(229,193,88,.24);border-radius:14px;padding:22px;margin-top:22px}
+    h1{margin:0 0 8px;font-size:24px;color:#f6df96}
+    .btn{display:inline-block;padding:11px 16px;border-radius:10px;background:#e5c158;color:#101512;font-weight:750;text-decoration:none;margin-right:10px;margin-top:10px}
+    .btn-sec{background:#131a18;color:#f3f2e9;border:1px solid rgba(255,255,255,.15)}
+    .eco{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#a6ada7}
+    a{color:#f6df96}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <strong>COLIBRI LABS · RELEASEVAULT</strong>
+      <a class="pill" href="https://blackpirat888.github.io/">All Apps ↗ / Все приложения ↗</a>
+    </div>
+    <div class="card">
+      <h1>ReleaseVault Mobile Studio (iOS &amp; Android)</h1>
+      <p>Package: <code>app.colibrilabs.releasevault</code> · 100% Offline-First Model Release &amp; Tattoo/PMU Consent Kiosk. 3 full sealed releases free (zero watermarks), one-time Lifetime Pro unlock ($14.99 iOS / $12.99 Google Play — zero subscriptions).</p>
+      <div id="storeButtons"></div>
+      <a class="btn" href="../index.html">Open Free 1-Page Web Generator →</a>
+      <a class="btn btn-sec" href="../index.html#prefill">Open Client #prefill QR →</a>
+    </div>
+    <div class="card">
+      <strong>Tattoo Studio Cross-Tool (LIVE Today):</strong> Need exact 1:1 millimeter stencil printing? <a href="https://apps.apple.com/app/id6849062784">Download StencilScale 1:1 on the iOS App Store ↗</a> or calibrate your printer at <a href="https://blackpirat888.github.io/StencilScale/calibration/">StencilScale Calibration</a>.
+    </div>
+    <div class="eco">
+      Explore more privacy-first tools: <a href="https://blackpirat888.github.io/">All Colibri Labs Apps →</a> · <a href="../legal/">Privacy &amp; Legal (/legal/)</a>
+    </div>
+  </div>
+  <script>
+    const IOS_LIVE = false;
+    const ANDROID_LIVE = false;
+    const IOS_URL = "https://apps.apple.com/app/id0000000000";
+    const ANDROID_URL = "https://play.google.com/store/apps/details?id=app.colibrilabs.releasevault";
+    const box = document.getElementById("storeButtons");
+    if (IOS_LIVE || ANDROID_LIVE) {
+      let h = "<p>";
+      if (IOS_LIVE) h += '<a class="btn" href="' + IOS_URL + '">Download on App Store</a>';
+      if (ANDROID_LIVE) h += '<a class="btn" href="' + ANDROID_URL + '">Get it on Google Play</a>';
+      h += "</p>";
+      box.innerHTML = h;
+    } else {
+      box.innerHTML = "<p style='color:#6ee7b7;font-size:14px;'>Status: Wave-2 Priority #1 Build (January 2027). Use the 100% offline browser studio and #prefill QR tool today for $0.</p>";
+    }
+  </script>
+</body>
+</html>

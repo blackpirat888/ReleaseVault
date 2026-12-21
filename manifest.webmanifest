@@ -1,0 +1,10 @@
+{
+  "name": "ReleaseVault — Colibri Labs",
+  "short_name": "ReleaseVault",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060908",
+  "theme_color": "#070b0a",
+  "description": "100% local 1-page bilingual vector PDF & 300 DPI Stock JPEG release generator + Air-Gapped RV1 client prefill QR."
+}

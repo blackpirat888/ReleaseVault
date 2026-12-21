@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#070b0a">
+  <title>ReleaseVault v1.3 — 무료 오프라인 모델 릴리즈(초상권 동의서) & 타투 시술 동의서 1:1 PDF 생성기 | Colibri Labs</title>
+  <meta name="description" content="서버 업로드 없이 브라우저에서 100% 로컬로 생성하는 1:1 A4/Letter PDF 및 300 DPI 스톡 JPEG 모델 초상권 동의서(Getty 2026 AI 조항), 상호무페이(TFP) 계약서, 타투·반영구 시술 동의서(멸균 바늘 로트 체크) + 오프라인 고객 QR 입력(<= 350 B).">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="canonical" href="https://blackpirat888.github.io/ReleaseVault/ko/">
+  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/ReleaseVault/">
+  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/ReleaseVault/ru/">
+  <link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/ReleaseVault/de/">
+  <link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/ReleaseVault/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/ReleaseVault/zh/">
+  <link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/ReleaseVault/ja/">
+  <link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/ReleaseVault/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/ReleaseVault/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReleaseVault — 오프라인 모델 초상권 동의서·타투 동의서 PDF & 고객 QR | Colibri Labs">
+  <meta property="og:description" content="서버 업로드 없이 브라우저에서 100% 로컬로 생성하는 1:1 A4/Letter PDF 및 300 DPI 스톡 JPEG 모델 초상권 동의서(Getty 2026 AI 조항), 상호무페이(TFP) 계약서, 타투·반영구 시술 동의서(멸균 바늘 로트 체크) + 오프라인 고객 QR 입력(<= 350 B).">
+  <meta property="og:url" content="https://blackpirat888.github.io/ReleaseVault/ko/">
+  <meta property="og:image" content="https://blackpirat888.github.io/ReleaseVault/assets/banner.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://blackpirat888.github.io/#studio", "name": "Colibri Labs", "url": "https://blackpirat888.github.io/"}, {"@type": "WebApplication", "@id": "https://blackpirat888.github.io/ReleaseVault/ko/#app", "name": "ReleaseVault v1.3 — 무료 오프라인 모델 릴리즈(초상권 동의서) & 타투 시술 동의서 1:1 PDF 생성기", "url": "https://blackpirat888.github.io/ReleaseVault/ko/", "inLanguage": "ko", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (Offline HTML5 Browser, iOS, Android, Windows, macOS)", "isAccessibleForFree": true, "description": "서버 업로드 없이 브라우저에서 100% 로컬로 생성하는 1:1 A4/Letter PDF 및 300 DPI 스톡 JPEG 모델 초상권 동의서(Getty 2026 AI 조항), 상호무페이(TFP) 계약서, 타투·반영구 시술 동의서(멸균 바늘 로트 체크) + 오프라인 고객 QR 입력(<= 350 B).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://blackpirat888.github.io/#studio"}}]}</script>
+  <style>
+    :root {
+      --bg: #060908;
+      --surface: #0c1211;
+      --surface-2: #121a18;
+      --border: rgba(229, 193, 88, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --gold: #e5c158;
+      --gold-bright: #f7e19c;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --text: #f3f2e9;
+      --muted: #a5aea8;
+      --danger: #f87171;
+      --warn: #fbbf24;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: dark;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 86% 12%, rgba(16, 185, 129, 0.13), transparent 42%),
+        radial-gradient(ellipse at 8% 55%, rgba(229, 193, 88, 0.08), transparent 48%),
+        var(--bg);
+    }
+    .lang-switch { flex-wrap:wrap; }
+    .lang-switch a { text-decoration:none; color:var(--muted); font-size:12px; font-weight:750; padding:5px 9px; border-radius:999px; display:inline-block; }
+    .lang-switch a.active { background:var(--gold); color:#101714; }
+    .lang-switch a:hover:not(.active) { color:var(--text); }
+
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 10, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--gold-bright);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      font-size: 14px;
+    }
+    .brand-svg { width: 30px; height: 30px; display: inline-flex; }
+    .brand-svg svg { width: 30px; height: 30px; }
+    .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(229, 193, 88, 0.08);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    .hub-pill:hover { background: rgba(229, 193, 88, 0.18); border-color: var(--gold); }
+
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .offline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .offline-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #796b46;
+      border-radius: 999px;
+      padding: 2px;
+      background: #0a0e0d;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-switch button[aria-pressed="true"] { background: var(--gold); color: #101714; }
+
+    .hero-strip { padding: 20px 0 14px; border-bottom: 1px solid var(--border-soft); }
+    .hero-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .hero-strip h1 {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 2.8vw, 29px);
+      line-height: 1.2;
+      background: linear-gradient(115deg, #fff6d1, #e5c158 62%, #6ee7b7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-strip p { margin: 0; color: var(--muted); max-width: 780px; font-size: 13.8px; }
+
+    .nav-tabs { display: flex; gap: 8px; margin-top: 15px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .tab-btn:hover { border-color: var(--border); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.2), rgba(16, 185, 129, 0.16));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    main { padding: 20px 0 34px; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 940px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card-gold { border-color: var(--border); }
+    .card h2 { margin: 0 0 12px; font-size: 16.5px; color: var(--gold-bright); }
+    .card h3 { margin: 14px 0 8px; font-size: 14px; color: #d9e2dc; }
+
+    .profile-router { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .profile-router { grid-template-columns: 1fr; } }
+    .profile-btn {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      min-height: 48px;
+    }
+    .profile-btn strong { display: block; font-size: 13.8px; margin-bottom: 2px; }
+    .profile-btn span { font-size: 12px; color: var(--muted); }
+    .profile-btn.active { border-color: var(--gold); background: rgba(229, 193, 88, 0.12); }
+    .profile-btn.active strong { color: var(--gold-bright); }
+
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
+    .field label { font-size: 12.3px; color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #080c0b;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 8px 11px;
+      font: inherit;
+      font-size: 13.8px;
+      min-height: 42px;
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+
+    .health-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; margin: 8px 0 11px; }
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      font-size: 12.8px;
+      min-height: 44px;
+      user-select: none;
+    }
+    .toggle-card input { width: 17px; height: 17px; accent-color: var(--emerald); margin: 0; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 13.3px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary { background: linear-gradient(135deg, #f3d579, #d4a73a); color: #101512; border-color: #f3d579; }
+    .btn-emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.3px; }
+
+    .sig-box {
+      background: #080b0b;
+      border: 1px dashed rgba(229, 193, 88, 0.42);
+      border-radius: 11px;
+      padding: 8px;
+      margin-top: 6px;
+    }
+    canvas#sigCanvas {
+      width: 100%;
+      height: 124px;
+      display: block;
+      background: #ffffff;
+      border-radius: 8px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Printable 1:1 Paper Sheet Preview */
+    .paper-sheet {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      font-size: 12.5px;
+      line-height: 1.46;
+    }
+    .paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+    }
+    .paper-title { font-size: 16.5px; font-weight: 800; color: #0f172a; margin: 0; }
+    .paper-meta { font-size: 11px; color: #475569; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .paper-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+    .paper-table td { border: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; }
+    .paper-table td.k { width: 32%; font-weight: 700; background: #f8fafc; color: #334155; }
+    .bilingual-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin: 9px 0;
+    }
+    .paper-clause {
+      background: #f8fafc;
+      border-left: 3px solid #0f172a;
+      padding: 8px 10px;
+      font-size: 11.6px;
+      color: #1e293b;
+    }
+    .paper-clause.local { border-left-color: #0d9488; background: #f0fdfa; }
+    .paper-sigs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid #cbd5e1;
+    }
+    .paper-sig-slot { font-size: 11.2px; color: #334155; }
+    .paper-sig-img {
+      height: 54px;
+      border-bottom: 1px solid #0f172a;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 4px;
+    }
+    .paper-sig-img img { max-height: 50px; max-width: 100%; object-fit: contain; }
+    .paper-hash {
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px dashed #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.2px;
+      color: #475569;
+      word-break: break-all;
+    }
+
+    /* QR & Budget Meter */
+    .meter-wrap {
+      background: #080c0b;
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+    .meter-top { display: flex; justify-content: space-between; font-size: 12.3px; font-weight: 700; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .meter-bar { height: 9px; background: #182220; border-radius: 99px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); width: 0%; transition: width 0.15s; }
+    .meter-fill.over { background: var(--danger); }
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      max-width: 330px;
+      margin: 0 auto 14px;
+      min-height: 296px;
+    }
+    canvas#qrCanvas, canvas#inviteQrCanvas { width: 256px; height: 256px; image-rendering: pixelated; display: block; }
+    .qr-blocked {
+      display: none;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+    .qr-caption { color: #0f172a; font-size: 11.8px; font-weight: 700; margin-top: 8px; text-align: center; }
+    .mono-box {
+      background: #070a09;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.8px;
+      color: #a7f3d0;
+      word-break: break-all;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .notice-banner {
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: rgba(229, 193, 88, 0.09);
+      border: 1px solid var(--border);
+      font-size: 12.6px;
+      color: #ebe6d5;
+      margin-bottom: 12px;
+    }
+    .alert-box {
+      display: none;
+      margin: 8px 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 12.3px;
+    }
+    .alert-box.show { display: block; }
+
+    /* Modal for Invite Client QR */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 410px;
+      width: 100%;
+      text-align: center;
+    }
+
+    section.cl-eco {
+      border-top: 1px solid var(--border);
+      background: rgba(12, 18, 17, 0.88);
+      padding: 26px 0;
+      margin-top: 18px;
+    }
+    .eco-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .eco-head h2 { margin: 0; font-size: 17.5px; color: var(--gold-bright); }
+    .eco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .eco-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .eco-card:hover { border-color: var(--gold); }
+    .eco-card strong { display: block; color: var(--gold-bright); font-size: 14.3px; margin-bottom: 4px; }
+    .eco-card span { font-size: 12.4px; color: var(--muted); }
+
+    footer.site-foot { border-top: 1px solid var(--border-soft); padding: 18px 0 28px; color: var(--muted); font-size: 12.4px; }
+    .foot-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .foot-links a, .foot-links button { background: none; border: none; padding: 0; color: var(--gold-bright); text-decoration: none; font: inherit; cursor: pointer; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: #101917;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 11px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .toast.show { display: inline-flex; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      header.topbar, .hero-strip, .no-print, section.cl-eco, footer.site-foot, .toast, .modal-backdrop { display: none !important; }
+      .wrap { width: 100% !important; margin: 0 !important; }
+      main { padding: 0 !important; }
+      .view-panel { display: none !important; }
+      #view-generator { display: block !important; }
+      .grid-2 { display: block !important; }
+      .paper-sheet { box-shadow: none !important; border: none !important; padding: 5mm !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <a class="brand-mark" href="https://blackpirat888.github.io/ko/">
+          <span class="brand-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52" fill="none"><path d="M24 2 44 10v15c0 12-9 20-20 25C13 45 4 37 4 25V10Z" fill="#0a3e35" stroke="#e8c684" stroke-width="2.6"/><path d="M13 18 24 36 35 15M11 18h7m12-3h7" stroke="#f4d597" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.2"/><path d="m24 10 3.8 5-3.8 5-3.8-5z" fill="#9bdfbb"/></svg></span>
+          <span>COLIBRI LABS · RELEASEVAULT</span>
+        </a>
+        <a class="hub-pill" href="https://blackpirat888.github.io/ko/">모든 앱 보기 ↗</a>
+      </div>
+      <div class="top-controls">
+        <span class="offline-chip">
+          <span class="offline-dot"></span>
+          <span>100% 로컬 실행 · 서버 전송 제로</span>
+        </span>
+        <nav class="lang-switch" aria-label="Language"><a href="https://blackpirat888.github.io/ReleaseVault/" data-lang-link="en">EN</a><a href="https://blackpirat888.github.io/ReleaseVault/ru/" data-lang-link="ru">RU</a><a href="https://blackpirat888.github.io/ReleaseVault/de/" data-lang-link="de">DE</a><a href="https://blackpirat888.github.io/ReleaseVault/es/" data-lang-link="es">ES</a><a href="https://blackpirat888.github.io/ReleaseVault/zh/" data-lang-link="zh">中文</a><a href="https://blackpirat888.github.io/ReleaseVault/ja/" data-lang-link="ja">日本語</a><a href="https://blackpirat888.github.io/ReleaseVault/ko/" data-lang-link="ko" class="active" aria-current="page">한국어</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-strip">
+    <div class="wrap">
+      <div class="hero-row">
+        <div>
+          <h1>ReleaseVault v1.3 — 이중언어 모델 릴리즈·타투 동의서 1:1 PDF & 오프라인 RV1 QR</h1>
+          <p>1:1 실물 비율 PDF(A4 / US Letter, 인쇄 배율 고정)와 해외 스톡 제출용 300 DPI JPEG를 브라우저에서 즉시 다운로드하세요. 영문+한국어 이중언어 조항, 화면 전자서명, Content SHA-256 무결성 해시 및 무통신 고객 입력 QR(&le; 350 B) 지원.</p>
+        </div>
+        <button type="button" class="btn btn-emerald no-print" id="openInviteQrBtn">📱 고객 입력용 QR 보기 (#prefill)</button>
+      </div>
+
+      <nav class="nav-tabs no-print" aria-label="Modes">
+        <button type="button" class="tab-btn active" data-tab="generator">1. 동의서 PDF & 300 DPI JPEG 스튜디오</button>
+        <button type="button" class="tab-btn" data-tab="prefill">2. 고객 오프라인 QR 입력 (#prefill · RV1)</button>
+        <button type="button" class="tab-btn" data-tab="get">3. 모바일 앱 (/get/)</button>
+        <button type="button" class="tab-btn" data-tab="legal">4. 개인정보 및 법적 고지 (/legal/)</button>
+      </nav>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="view-generator" class="view-panel active">
+      <div class="grid-2">
+        <div class="card card-gold no-print">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0;">세션 및 동의서 설정</h2>
+            <button type="button" class="btn btn-sm" id="repeatSessionBtn">다음 고객 (스튜디오 정보 유지)</button>
+          </div>
+
+          <div class="profile-router">
+            <button type="button" class="profile-btn active" id="profPhotoBtn">
+              <strong>📷 사진 & 영상 스튜디오</strong>
+              <span>이중언어 스톡 PDF + 300 DPI JPEG</span>
+            </button>
+            <button type="button" class="profile-btn" id="profTattooBtn">
+              <strong>✒️ 타투, 피어싱 & 반영구(PMU)</strong>
+              <span>멸균 바늘/잉크 로트 + 유효기간 체크</span>
+            </button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="docTypeSel">문서 종류</label>
+              <select id="docTypeSel"></select>
+            </div>
+            <div class="field">
+              <label for="paperSizeSel">용지 규격 (1:1 실제 크기)</label>
+              <select id="paperSizeSel">
+                <option value="A4">A4 (210 × 297 mm · 2480×3508 px)</option>
+                <option value="Letter">US Letter (8.5 × 11 in · 2550×3300 px)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="docLangSel">이중언어 계약 모드 (해외 스톡용 영문 + 고객 언어)</label>
+              <select id="docLangSel">
+                <option value="EN">EN — English Only (Universal Stock)</option>
+                <option value="RU">EN + RU — Русский (Двуязычный)</option>
+                <option value="DE">EN + DE — Deutsch (Zweisprachig)</option>
+                <option value="ES">EN + ES — Español (Bilingüe)</option>
+                <option value="ZH">EN + ZH — 简体中文 (中英双语)</option>
+                <option value="JA">EN + JA — 日本語 (日英二ヶ国語)</option>
+                <option value="KO" selected>EN + KO — 한국어 (한영 이중언어)</option>
+                <option value="FR">EN + FR — Français (Bilingue)</option>
+                <option value="PT">EN + PT — Português (Bilíngue)</option>
+                <option value="IT">EN + IT — Italiano (Bilingue)</option>
+                <option value="NL">EN + NL — Nederlands (Tweetalig)</option>
+                <option value="PL">EN + PL — Polski (Dwujęzyczny)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rv1ImportInput">스캔한 RV1:... 토큰 붙여넣기</label>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="rv1ImportInput" placeholder="RV1:eNo9zM0K...">
+                <button type="button" class="btn btn-emerald btn-sm" id="applyRv1Btn">OK</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="studioNameInp">스튜디오 / 포토그래퍼 / 아티스트명</label>
+              <input type="text" id="studioNameInp" value="Studio Lumiere Seoul">
+            </div>
+            <div class="field">
+              <label for="locationInp">도시 및 스튜디오 위치</label>
+              <input type="text" id="locationInp" value="서울 마포구 연남동 14">
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="clientNameInp">고객 / 모델 성명</label>
+              <input type="text" id="clientNameInp" value="김서연 (Seoyeon Kim)">
+            </div>
+            <div class="field">
+              <label for="clientDobInp">생년월일 (YYYY-MM-DD)</label>
+              <input type="date" id="clientDobInp" value="1998-05-14">
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="clientPhoneInp">전화번호</label>
+              <input type="text" id="clientPhoneInp" value="+15550192834">
+            </div>
+            <div class="field">
+              <label for="clientEmailInp">이메일</label>
+              <input type="email" id="clientEmailInp" value="alex@example.com">
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="witnessInp">독립 증인(작가·모델 제외) 또는 비상연락처</label>
+              <input type="text" id="witnessInp" value="김민준 +821012345678">
+            </div>
+            <div class="field" id="guardianFieldWrap">
+              <label for="guardianInp">부모 / 법정대리인 (미성년자 전용)</label>
+              <input type="text" id="guardianInp" placeholder="선택 입력 (미성년자인 경우만)">
+            </div>
+          </div>
+
+          <div id="photoSpecificBox">
+            <div class="field-grid">
+              <div class="field">
+                <label for="addressCountryInp">모델 거주 도시 및 국가 (스톡 에이전시 필수)</label>
+                <input type="text" id="addressCountryInp" value="Seoul, South Korea">
+              </div>
+              <div class="field">
+                <label for="aiClauseSel">Getty 2026년 3월 생체정보 및 AI 학습 범위</label>
+                <select id="aiClauseSel">
+                  <option value="std_biometric">상업용 스톡 및 생체정보 검색 인덱싱 허용</option>
+                  <option value="no_ai">상업적 출판 전용 — 생성형 AI 학습 사용 엄격 금지</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="tattooSpecificBox" style="display:none;">
+            <div class="field-grid">
+              <div class="field">
+                <label for="needleLotInp">멸균 니들 / 카트리지 로트 번호</label>
+                <input type="text" id="needleLotInp" value="KWADRON-2026-11A">
+              </div>
+              <div class="field">
+                <label for="lotExpiryInp">멸균 유효기간 (만료 자동 경고)</label>
+                <input type="date" id="lotExpiryInp" value="2029-10-01">
+              </div>
+            </div>
+            <div class="field">
+              <label for="inkLotInp">잉크 브랜드, 로트 번호 및 시술 부위</label>
+              <input type="text" id="inkLotInp" value="Dynamic BLK #DB-8841 · Left Forearm">
+            </div>
+            <div class="alert-box" id="lotExpiryAlert">⚠️ 멸균 유효기간 만료 경고: 입력한 니들/잉크 유효기간이 지났습니다! 시술 전 새 멸균 소모품으로 교체하세요.</div>
+
+            <label class="toggle-card" style="margin-top:6px;">
+              <input type="checkbox" id="enableHealthChecklist">
+              <span>선택적 고객 자가 체크리스트 포함 (로컬 전용)</span>
+            </label>
+            <div class="health-grid" id="healthTogglesBox" style="display:none;">
+              <label class="toggle-card"><input type="checkbox" id="hkSober" checked> <span>만 18세 이상, 음주 안 함, 4시간 내 식사</span></label>
+              <label class="toggle-card"><input type="checkbox" id="hkAllergy"> <span>라텍스 / 색소 알레르기</span></label>
+              <label class="toggle-card"><input type="checkbox" id="hkThinner"> <span>항응고제(혈액희석제) 복용</span></label>
+              <label class="toggle-card"><input type="checkbox" id="hkCondition"> <span>당뇨 / 피부 질환 / 임신 여부</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="customTermsInp">편집 가능한 영문 기본 조항 (변호사 검토 문구로 수정 가능)</label>
+            <textarea id="customTermsInp"></textarea>
+          </div>
+
+          <h3>화면 터치 서명 (1:1 PDF 및 300 DPI JPEG에 직접 내장)</h3>
+          <div class="sig-box">
+            <canvas id="sigCanvas" width="600" height="140"></canvas>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span style="font-size:11.8px; color:var(--muted);">손가락·펜으로 서명하거나 비워두고 인쇄 후 종이에 자필 서명하세요</span>
+              <button type="button" class="btn btn-sm" id="clearSigBtn">지우기</button>
+            </div>
+          </div>
+
+          <div class="alert-box" id="pdfErrorBox"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="downloadVectorPdfBtn">⬇️ 1:1 동의서 PDF 다운로드</button>
+            <button type="button" class="btn btn-emerald" id="exportJpegBtn">🖼️ Stock JPEG (300 DPI)</button>
+            <button type="button" class="btn" id="printPdfBtn">🖨️ 인쇄</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="notice-banner no-print"><strong>참고용 샘플 고지:</strong> 내장 템플릿은 일반적인 정보 제공용 샘플이며 법률 자문이 아닙니다. 글로벌 스톡 에이전시는 영문 계약서를 요구하므로 이중언어 모드는 영문 원본과 한국어 번역을 한 장에 함께 인쇄합니다.</div>
+
+          <article class="paper-sheet" id="paperPreview">
+            <div class="paper-head">
+              <div>
+                <h2 class="paper-title" id="pvTitle">ADULT MODEL RELEASE (18+)</h2>
+                <div style="font-size:11.5px; color:#334155; font-weight:600;" id="pvSubtitle">Colibri Labs ReleaseVault · 1:1 Record (A4)</div>
+              </div>
+              <div class="paper-meta">
+                <div id="pvSerial">SERIAL: RV-20261221</div>
+                <div id="pvDate">DATE: 2026-12-21</div>
+                <div id="pvLangBadge">LANG: EN</div>
+              </div>
+            </div>
+
+            <table class="paper-table">
+              <tbody>
+                <tr><td class="k">Studio / Creator</td><td id="pvStudio"></td></tr>
+                <tr><td class="k">Client / Model</td><td id="pvClient"></td></tr>
+                <tr><td class="k">Contact &amp; Residence</td><td id="pvContact"></td></tr>
+                <tr><td class="k">Witness / Emergency</td><td id="pvWitness"></td></tr>
+                <tr id="rowGuardian" style="display:none;"><td class="k">Parent / Guardian</td><td id="pvGuardian"></td></tr>
+                <tr><td class="k">Scope / Sterile Lots</td><td id="pvSpecific"></td></tr>
+              </tbody>
+            </table>
+
+            <div class="bilingual-box">
+              <div class="paper-clause" id="pvBodyEn"></div>
+              <div class="paper-clause local" id="pvBodyLocal" style="display:none;"></div>
+            </div>
+
+            <div class="paper-sigs">
+              <div class="paper-sig-slot">
+                <div class="paper-sig-img"><img id="pvSigImg" alt="Client signature" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+                <strong>Client / Model / Guardian Signature</strong>
+              </div>
+              <div class="paper-sig-slot">
+                <div class="paper-sig-img" style="align-items:center; font-style:italic; color:#0f172a; font-weight:700;" id="pvArtistStamp"></div>
+                <strong>Studio &amp; Independent Witness Sign-Off</strong>
+              </div>
+            </div>
+
+            <div class="paper-hash">
+              <div><strong>CONTENT SNAPSHOT SHA-256:</strong> <span id="pvSha256"></span></div>
+              <div style="margin-top:2px;">Deterministic hash of frozen contract text, fields, ISO-8601 date &amp; signature strokes · Give a copy to the signer immediately upon signing.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-prefill" class="view-panel">
+      <div class="grid-2">
+        <div class="card card-gold">
+          <h2>고객 오프라인 사전 입력 (#prefill · RV1 표준 &le; 350 B)</h2>
+          <p style="margin:0 0 11px; font-size:13.3px; color:var(--muted);">고객이 본인 스마트폰에서 와이파이 없이 연락처를 입력하고 생성된 QR 코드를 스튜디오 카메라에 보여주면 즉시 입력됩니다. RFC 1950 zlib 압축 및 350바이트 상한으로 성명이 임의로 잘리지 않습니다.</p>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="btn btn-sm" data-preset="en">EN (151 B)</button>
+            <button type="button" class="btn btn-sm" data-preset="ru">RU Кириллица</button>
+            <button type="button" class="btn btn-sm" data-preset="zh">ZH 中文</button>
+            <button type="button" class="btn btn-sm" data-preset="ja">JA 日本語</button>
+            <button type="button" class="btn btn-sm" data-preset="ko">KO 한국어</button>
+            <button type="button" class="btn btn-sm" data-preset="over351">351+ B Hard-Stop</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="qrName">성명 (n · 필수)*</label>
+              <input type="text" id="qrName" value="김서연 (Seoyeon Kim)">
+            </div>
+            <div class="field">
+              <label for="qrDob">생년월일 (d · 필수)*</label>
+              <input type="date" id="qrDob" value="1998-05-14">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="qrPhone">전화번호 (t · 선택)</label>
+              <input type="text" id="qrPhone" value="+15550192834">
+            </div>
+            <div class="field">
+              <label for="qrEmail">이메일 (e · 선택)</label>
+              <input type="email" id="qrEmail" value="alex@example.com">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="qrContact">비상연락처 / 증인 (c)</label>
+              <input type="text" id="qrContact" value="김민준 +821012345678">
+            </div>
+            <div class="field">
+              <label for="qrGuardian">법정대리인 (g · 미성년자만)</label>
+              <input type="text" id="qrGuardian" value="">
+            </div>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter-top">
+              <span id="qrMeterLabel">RV1 Wire: 155 / 350 B</span>
+              <span id="qrRatioLabel">Zlib: 113 / 259 B</span>
+            </div>
+            <div class="meter-bar"><div class="meter-fill" id="qrMeterFill"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>광학 ReleaseQR v1 (오류복원 M · 4모듈 여백)</h2>
+          <div class="qr-stage">
+            <canvas id="qrCanvas" width="320" height="320"></canvas>
+            <div class="qr-blocked" id="qrBlockedMsg"></div>
+            <div class="qr-caption" id="qrStageCaption">RV1 · Ready</div>
+          </div>
+
+          <div class="btn-row" style="justify-content:center; margin-bottom:12px;">
+            <button type="button" class="btn btn-primary" id="sendToFormBtn">스튜디오 동의서에 적용 →</button>
+            <button type="button" class="btn" id="copyRv1Btn">RV1 복사</button>
+            <button type="button" class="btn" id="downloadQrBtn">QR PNG 저장</button>
+          </div>
+
+          <div class="mono-box" id="rv1TokenOut"></div>
+          <div class="mono-box" id="rv1DecodedOut" style="margin-top:8px; color:#fde68a;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-get" class="view-panel">
+      <div class="card card-gold" style="max-width:800px; margin:0 auto;">
+        <h2>ReleaseVault 모바일 스튜디오 (iOS & Android) — 출시 현황</h2>
+        <p style="color:var(--muted);">패키지: <code>app.colibrilabs.releasevault</code> · 하드웨어 키(iOS Keychain / Android Keystore)로 보호되는 SQLCipher 암호화 보관함, 고객 서명용 키오스크 잠금, 무료 <code>.rvbackup</code> 암호화 백업, 워터마크 없는 무료 문서 3건 및 구독 없는 1회 결제 Pro (iOS $14.99 / Google Play $12.99).</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="card">
+            <h3>🍎 App Store (iOS / iPadOS)</h3>
+            <p style="font-size:13px; color:var(--muted);">Wave-2 Priority #1 Build (January 2027)</p>
+            <button type="button" class="btn btn-primary" data-goto-tab="generator">무료 웹 PDF 스튜디오 열기 →</button>
+          </div>
+          <div class="card">
+            <h3>🤖 Google Play (Android)</h3>
+            <p style="font-size:13px; color:var(--muted);">Wave-2 Priority #1 Build (January 2027)</p>
+            <button type="button" class="btn btn-emerald" data-goto-tab="prefill">고객용 #prefill QR 열기 →</button>
+          </div>
+        </div>
+        <div class="notice-banner" style="margin-top:16px; margin-bottom:0;"><strong>타투이스트 추천 (App Store 출시 완료):</strong> 10초 프린터 X/Y 보정으로 밀리미터 단위 1:1 타투 전사 도안을 출력하는 <strong>StencilScale 1:1</strong>: <a href="https://apps.apple.com/app/id6849062784" target="_blank" rel="noopener" style="color:var(--gold-bright);">App Store에서 StencilScale 1:1 다운로드 ↗</a></div>
+      </div>
+    </section>
+
+    <section id="view-legal" class="view-panel">
+      <div class="card card-gold" style="max-width:860px; margin:0 auto;">
+        <h2>개인정보처리방침 (서버 업로드 제로) 및 법적 고지</h2>
+        <h3>1. Local-Only Form Processing vs. Static Hosting</h3>
+        <p style="font-size:13.4px; color:var(--muted);">모든 입력 항목, 서명, PDF, Stock JPEG 및 <code>RV1:</code> QR 코드는 브라우저 메모리 내에서 100% 로컬로 생성됩니다. Colibri Labs는 백엔드 서버나 분석 트래커를 운영하지 않으며 어떠한 동의서 내용도 수집하지 않습니다(최초 HTTPS 접속 시 호스팅사 GitHub Inc.의 보안 정책에 따른 기본 IP 로그만 처리됨).</p>
+        <h3>2. Informational Template Disclaimer</h3>
+        <div class="notice-banner"><p style="margin:0;">내장된 양식은 일반 참고용 샘플이며 법적 자문을 대신하지 않습니다. 초상권 및 시술 동의 규정은 국가마다 다르므로 스튜디오 법률 검토 문구로 자유롭게 수정해 사용하실 수 있습니다.</p></div>
+        <h3>3. Content Snapshot SHA-256 &amp; Non-Medical Clipboard Disclosure</h3>
+        <p style="font-size:13.4px; color:var(--muted);">인쇄되는 <code>CONTENT SNAPSHOT SHA-256</code> 해시는 계약 문구, 입력 필드, 날짜 및 서명 획의 무결성을 검증하며 정부 공인 전자서명 인증서를 대체하지 않습니다. 서명 직후 사본을 서명자에게 즉시 전달하세요. 의료기기가 아닙니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-card">
+      <h2 id="inviteModalTitle" style="margin-top:0; color:var(--gold-bright);">스튜디오 초대 QR → 고객 #prefill 입력창</h2>
+      <p style="font-size:12.8px; color:var(--muted); margin:0 0 12px;">고객이 스마트폰 카메라로 이 QR을 한 번 스캔하면 본인 휴대폰에서 #prefill 사전 입력 폼이 열리고 오프라인 캐시됩니다.</p>
+      <div class="qr-stage" style="margin-bottom:12px; min-height:auto;">
+        <canvas id="inviteQrCanvas" width="280" height="280"></canvas>
+        <div class="qr-caption">blackpirat888.github.io/ReleaseVault/ko/#prefill</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="closeInviteModalBtn">닫기</button>
+    </div>
+  </div>
+
+  <section class="cl-eco no-print">
+    <div class="wrap">
+      <div class="eco-head">
+        <h2>Colibri Labs의 다른 100% 오프라인 프라이버시 도구</h2>
+        <a class="btn btn-primary btn-sm" href="https://blackpirat888.github.io/ko/">Colibri Labs 전체 앱 보기 →</a>
+      </div>
+      <div class="eco-grid">
+        <a class="eco-card" href="https://blackpirat888.github.io/StencilScale/">
+          <strong>StencilScale 1:1</strong>
+          <span>프린터 X/Y 비율 보정을 지원하는 정밀 1:1 타투 및 공예 스텐실 분할 인쇄 앱 (iOS App Store 출시).</span>
+        </a>
+        <a class="eco-card" href="https://blackpirat888.github.io/OnSitePair/">
+          <strong>OnSite Pair</strong>
+          <span>인테리어·디테일링·수리 현장용 오프라인 전후(Before/After) 4:5 사진 및 서명 PDF 완료 확인서.</span>
+        </a>
+        <a class="eco-card" href="https://blackpirat888.github.io/ProofRoster/">
+          <strong>ProofRoster v2.0</strong>
+          <span>파일 업로드 없는 유니폼·단체복·각인 명단 인쇄 전 오탈자 검수 및 고객 승인 링크.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot no-print">
+    <div class="wrap foot-inner">
+      <div>© 2026–2027 Colibri Labs · 100% Offline-First Studio Utilities · Contact: blackpirat888@gmail.com</div>
+      <div class="foot-links">
+        <button type="button" data-goto-tab="generator">Studio PDF</button>
+        <button type="button" data-goto-tab="prefill">#prefill QR</button>
+        <button type="button" data-goto-tab="get">/get/</button>
+        <button type="button" data-goto-tab="legal">/legal/</button>
+        <a href="https://blackpirat888.github.io/ko/">모든 앱 보기 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite">
+    <span id="toastMsg">Ready</span>
+    <button type="button" class="btn btn-sm" id="toastUndoBtn" style="display:none;">실행 취소</button>
+  </div>
+
+  <script src="../assets/rv-core.js"></script>
+  <script>
+  (function() {
+    'use strict';
+    const { NOTO_GLYPHS_B64, RV1, VectorPDF, sha256Hex, QREncoder } = window.RV_CORE;
+    const I18N = {"docLabels": {"ADULT MODEL RELEASE (18+)": "성인 모델 초상권 동의서 (Model Release 18+)", "MINOR MODEL RELEASE": "미성년자 모델 동의서 (법정대리인 서명)", "PROPERTY RELEASE": "장소·소유물 촬영 허가서 (Property Release)", "TFCD / TFP COLLABORATION RELEASE": "TFP / 상호무페이 촬영 합의서", "TATTOO SESSION CONSENT (18+)": "타투 시술 동의서 (성인 18+ 기본)", "PIERCING CONSENT RECORD": "피어싱 시술 동의 기록 (성인 / 보호자)", "PMU BROW & LIP CONSENT (18+)": "반영구 화장 시술 동의서 (PMU 18+)", "TOUCH-UP SESSION RECORD": "리터치(Touch-Up) 시술 기록서"}, "phGuardianOpt": "선택 입력 (미성년자인 경우만)", "phGuardian18": "성인 18+ 전용 (타투 모드 비활성)", "msgPdfOk": "1:1 동의서 PDF가 다운로드되었습니다", "msgJpgOk": "300 DPI Stock JPEG가 저장되었습니다", "msgOver": "350바이트 광학 QR 상한을 초과했습니다 ({n} B). 성명은 절대 자동으로 잘리지 않으므로 선택 항목인 비상연락처나 이메일을 줄여주세요.", "msgErrReq": "필수 항목(성명 및 올바른 생년월일)을 확인하세요: ", "msgRv1Ok": "RV1에서 고객 정보를 불러왔습니다", "msgRv1Bad": "유효하지 않은 RV1 코드입니다: ", "msgClearExp": "고객 정보 초기화 완료 · ⚠️ 만료된 바늘/잉크 로트를 확인하세요!", "msgClearOk": "스튜디오 설정은 유지되고 고객 입력란이 비워졌습니다", "msgFix350": "먼저 QR 데이터를 350바이트 이하로 맞춰주세요", "msgCopied": "RV1 코드가 복사되었습니다", "prefillUrl": "https://blackpirat888.github.io/ReleaseVault/ko/#prefill"};
+
+    const DEFAULT_EN_CLAUSES = {
+      photo_std: "For valuable consideration received, I irrevocably grant the Studio/Photographer and assigns the worldwide right to license, publish, alter, and distribute photographs/video depicting me in any medium for commercial and editorial purposes, including Getty March-2026 enhanced biometric indexing.",
+      photo_no_ai: "For valuable consideration received, I irrevocably grant the Studio/Photographer worldwide commercial and editorial publication rights in photographs/video from this session. Use of my likeness or biometric data to train generative AI models is strictly PROHIBITED.",
+      tattoo: "I voluntarily consent to the body-art procedure described above. I confirm I am 18+ (or accompanied by my legal guardian where permitted by law), my self-declared answers are accurate, I verified the sterile needle/ink lot numbers and expiry date, and I received aftercare instructions. Not a medical device."
+    };
+
+    const LOCAL_TRANSLATIONS = {
+      RU: {
+        photo: "Я безотзывно предоставляю Студии/Фотографу всемирное право публиковать и лицензировать фото/видео данной съёмки в коммерческих и редакционных целях (с учётом выбранного выше режима биометрии и ИИ).",
+        tattoo: "Я добровольно соглашаюсь на указанную процедуру, подтверждаю достоверность своих данных, проверку стерильных партий и срока годности игл/пигментов, а также получение памятки по уходу."
+      },
+      ES: {
+        photo: "Otorgo irrevocablemente al Estudio/Fotógrafo el derecho mundial de publicar y licenciar las imágenes de esta sesión según el alcance biométrico/IA indicado arriba.",
+        tattoo: "Consiento voluntariamente el procedimiento indicado, confirmo la exactitud de mis datos, revisé los lotes estériles y fechas de caducidad, y recibí instrucciones de cuidado."
+      },
+      DE: {
+        photo: "Ich erteile dem Studio/Fotografen unwiderruflich das weltweite Recht zur Veröffentlichung und Lizenzierung der Aufnahmen gemäß der oben gewählten Biometrie-/KI-Klausel.",
+        tattoo: "Ich willige freiwillig in die genannte Behandlung ein, bestätige meine Angaben sowie die Prüfung der sterilen Chargen/Ablaufdaten und habe Pflegehinweise erhalten."
+      },
+      ZH: {
+        photo: "本人不可撤销地授予工作室/摄影师在全世界范围内以商业及编辑目的出版、授权及分发本次拍摄影像的权利（按上方所选生物识别及 AI 条款执行）。",
+        tattoo: "本人自愿同意接受上述纹身/穿孔项目，确认所填信息真实有效，已核验无菌针头与色料批号及有效期，并已获知术后护理须知。"
+      },
+      JA: {
+        photo: "私はスタジオ／撮影者に対し、上記で選択した生体認証・AI条項の範囲に従い、本撮影の写真・映像を商用および編集目的で全世界で公開・ライセンスする取消不能な権利を許諾します。",
+        tattoo: "私は上記の施術に自発的に同意し、申告内容が正確であること、滅菌ニードル・インクのロット番号と有効期限を確認したこと、アフターケア説明を受けたことを確認します。"
+      },
+      KO: {
+        photo: "본인은 위에서 선택한 생체정보·AI 조항 범위에 따라 본 촬영의 사진·영상을 상업적 및 편집 목적으로 전 세계에서 출판·라이선스할 수 있는 취소 불가능한 권리를 스튜디오/작가에게 부여합니다.",
+        tattoo: "본인은 위 시술에 자발적으로 동의하며, 기재한 정보가 사실이고 멸균 니들·잉크 로트 번호와 유효기간을 확인했으며 사후 관리 안내를 받았음을 확인합니다."
+      },
+      FR: {
+        photo: "J'accorde irrévocablement au Studio/Photographe le droit mondial de publier et licencier les images de cette séance selon l'option biométrie/IA choisie ci-dessus.",
+        tattoo: "Je consens volontairement à l'acte décrit, confirme mes déclarations, ai vérifié les lots stériles et dates d'expiration, et reçu les consignes de soins."
+      },
+      PT: {
+        photo: "Concedo irrevogavelmente ao Estúdio/Fotógrafo o direito mundial de publicar e licenciar as imagens desta sessão conforme a cláusula biométrica/IA selecionada.",
+        tattoo: "Consinto voluntariamente com o procedimento, confirmo minhas informações, verifiquei os lotes estéreis e validade, e recebi instruções de pós-cuidado."
+      },
+      IT: {
+        photo: "Concedo irrevocabilmente allo Studio/Fotografo il diritto mondiale di pubblicare e concedere in licenza le immagini secondo l'opzione biometrica/IA indicata.",
+        tattoo: "Acconsento volontariamente alla procedura, confermo i miei dati, ho verificato i lotti sterili e la scadenza, e ricevuto le istruzioni post-trattamento."
+      },
+      NL: {
+        photo: "Ik verleen de Studio/Fotograaf onherroepelijk het wereldwijde recht om de opnamen te publiceren en licentiëren volgens de hierboven gekozen biometrie-/AI-optie.",
+        tattoo: "Ik geef vrijwillig toestemming voor de procedure, bevestig mijn gegevens, heb de steriele lotnummers en vervaldatum gecontroleerd en nazorginstructies ontvangen."
+      },
+      PL: {
+        photo: "Udzielam Studiu/Fotografowi nieodwołalnej, ogólnoświatowej zgody na publikację i licencjonowanie zdjęć zgodnie z wybraną powyżej klauzulą biometrii/AI.",
+        tattoo: "Dobrowolnie wyrażam zgodę na zabieg, potwierdzam prawdziwość danych, sprawdziłem(-am) sterylne serie i datę ważności oraz otrzymałem(-am) zalecenia pielęgnacyjne."
+      }
+    };
+
+    const DOC_TYPES = {
+      photo: [
+        { id: "ADULT MODEL RELEASE (18+)", minor: false },
+        { id: "MINOR MODEL RELEASE", minor: true },
+        { id: "PROPERTY RELEASE", minor: false },
+        { id: "TFCD / TFP COLLABORATION RELEASE", minor: false }
+      ],
+      tattoo: [
+        { id: "TATTOO SESSION CONSENT (18+)", minor: false },
+        { id: "PIERCING CONSENT RECORD", minor: true },
+        { id: "PMU BROW & LIP CONSENT (18+)", minor: false },
+        { id: "TOUCH-UP SESSION RECORD", minor: false }
+      ]
+    };
+
+    const QR_PRESETS = {
+      en: { n: "Alexandra Ivanova", d: "1998-05-14", e: "alex@example.com", t: "+15550192834", c: "Maria Ivanova +15550199988", g: "" },
+      ru: { n: "Константинопольская Александра Владимировна", d: "2001-11-28", e: "a.konst@mail.example.kz", t: "+77015559988", c: "Владимир Сергеевич +77015551122", g: "" },
+      zh: { n: "陈晓雯 (Xiaowen Chen)", d: "2000-09-18", e: "xiaowen@studio.example.cn", t: "+8613800138000", c: "林嘉豪 +8613900139000", g: "" },
+      ja: { n: "勅使河原 龍之介 (てしがわら)", d: "2000-07-03", e: "ryu@tokyo-ink.example.jp", t: "+819012345678", c: "勅使河原 美咲 +819087654321", g: "" },
+      ko: { n: "김서연 (Seoyeon Kim)", d: "1999-03-22", e: "seoyeon@seoul-studio.kr", t: "+821012345678", c: "김민준 +821098765432", g: "" },
+      over351: {
+        n: "Константинопольская-Христорождественская Вильгельмина Аполлинарьевна",
+        d: "1999-12-31",
+        e: "very.long.corporate.email.address.for.studio.client.verification@subdomain.example.org",
+        t: "+777712345678901",
+        c: "Христорождественский Аполлинарий Всеволодович (экстренный контакт для связи) +77779876543",
+        g: "Константинопольская-Христорождественская Елизавета Петровна (опекун)"
+      }
+    };
+
+    const state = {
+      profile: "photo",
+      activeTab: "generator",
+      sigStrokes: [],
+      currentWire: null,
+      undoSnapshot: null,
+      undoTimer: null,
+      termsEditedManually: false
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function showToast(msg, withUndo) {
+      const el = $("appToast");
+      $("toastMsg").textContent = msg;
+      $("toastUndoBtn").style.display = withUndo ? "inline-flex" : "none";
+      el.classList.add("show");
+      if (state.undoTimer) clearTimeout(state.undoTimer);
+      state.undoTimer = setTimeout(function() {
+        el.classList.remove("show");
+        state.undoSnapshot = null;
+      }, withUndo ? 8000 : 3400);
+    }
+
+    function syncLangSwitcherHashes() {
+      const suffix = state.activeTab && state.activeTab !== "generator" ? ("#" + state.activeTab) : "";
+      document.querySelectorAll("[data-lang-link]").forEach(function(a) {
+        const base = a.getAttribute("href").split("#")[0];
+        a.setAttribute("href", base + suffix);
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".view-panel").forEach(function(p) {
+        p.classList.toggle("active", p.id === "view-" + tabName);
+      });
+      syncLangSwitcherHashes();
+      if (tabName === "prefill") updateQrOutput();
+    }
+
+    function syncDefaultTerms() {
+      if (state.termsEditedManually) return;
+      if (state.profile === "photo") {
+        $("customTermsInp").value = $("aiClauseSel").value === "no_ai" ? DEFAULT_EN_CLAUSES.photo_no_ai : DEFAULT_EN_CLAUSES.photo_std;
+      } else {
+        $("customTermsInp").value = DEFAULT_EN_CLAUSES.tattoo;
+      }
+    }
+
+    function setProfile(prof) {
+      state.profile = prof;
+      state.termsEditedManually = false;
+      $("profPhotoBtn").classList.toggle("active", prof === "photo");
+      $("profTattooBtn").classList.toggle("active", prof === "tattoo");
+      $("photoSpecificBox").style.display = prof === "photo" ? "block" : "none";
+      $("tattooSpecificBox").style.display = prof === "tattoo" ? "block" : "none";
+      $("exportJpegBtn").style.display = prof === "photo" ? "inline-flex" : "none";
+      populateDocTypes();
+      syncDefaultTerms();
+      checkLotExpiry();
+      renderContractPreview();
+    }
+
+    function populateDocTypes() {
+      const sel = $("docTypeSel");
+      const prev = sel.value;
+      const list = DOC_TYPES[state.profile];
+      sel.innerHTML = "";
+      list.forEach(function(item) {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = I18N.docLabels[item.id] || item.id;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+      updateGuardianVisibility();
+    }
+
+    function updateGuardianVisibility() {
+      const curId = $("docTypeSel").value;
+      const item = DOC_TYPES[state.profile].find(x => x.id === curId);
+      const allowMinor = item ? item.minor : false;
+      $("guardianFieldWrap").style.opacity = allowMinor ? "1" : "0.55";
+      if (!allowMinor && state.profile === "tattoo") {
+        $("guardianInp").value = "";
+        $("guardianInp").placeholder = I18N.phGuardian18;
+      } else {
+        $("guardianInp").placeholder = I18N.phGuardianOpt;
+      }
+    }
+
+    function checkLotExpiry() {
+      if (state.profile !== "tattoo") {
+        $("lotExpiryAlert").classList.remove("show");
+        return false;
+      }
+      const exp = $("lotExpiryInp").value;
+      const today = new Date().toISOString().slice(0, 10);
+      const expired = Boolean(exp && exp < today);
+      $("lotExpiryAlert").classList.toggle("show", expired);
+      return expired;
+    }
+
+    function initSignaturePad() {
+      const canvas = $("sigCanvas");
+      const ctx = canvas.getContext("2d");
+      function drawGuide() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(24, 110);
+        ctx.lineTo(canvas.width - 24, 110);
+        ctx.stroke();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+      function redrawAll() {
+        drawGuide();
+        state.sigStrokes.forEach(function(stroke) {
+          if (stroke.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(stroke[0].x, stroke[0].y);
+          for (let i = 1; i < stroke.length - 1; i++) {
+            const mx = (stroke[i].x + stroke[i + 1].x) / 2;
+            const my = (stroke[i].y + stroke[i + 1].y) / 2;
+            ctx.quadraticCurveTo(stroke[i].x, stroke[i].y, mx, my);
+          }
+          const last = stroke[stroke.length - 1];
+          ctx.lineTo(last.x, last.y);
+          ctx.stroke();
+        });
+        $("pvSigImg").src = canvas.toDataURL("image/png");
+        renderContractPreview();
+      }
+      state.sigStrokes = [[
+        {x:48,y:96},{x:74,y:58},{x:92,y:100},{x:118,y:82},{x:150,y:84},
+        {x:176,y:66},{x:196,y:98},{x:236,y:78},{x:284,y:88}
+      ]];
+      redrawAll();
+
+      let drawing = false;
+      function getPt(e) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: +(((e.clientX - r.left) / r.width) * canvas.width).toFixed(1),
+          y: +(((e.clientY - r.top) / r.height) * canvas.height).toFixed(1)
+        };
+      }
+      canvas.addEventListener("pointerdown", function(e) {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        state.sigStrokes.push([getPt(e)]);
+        redrawAll();
+      });
+      canvas.addEventListener("pointermove", function(e) {
+        if (!drawing) return;
+        state.sigStrokes[state.sigStrokes.length - 1].push(getPt(e));
+        redrawAll();
+      });
+      const stop = () => { drawing = false; };
+      canvas.addEventListener("pointerup", stop);
+      canvas.addEventListener("pointercancel", stop);
+      $("clearSigBtn").addEventListener("click", function() {
+        state.sigStrokes = [];
+        redrawAll();
+      });
+      window._redrawSig = redrawAll;
+    }
+
+    function collectSnapshotData() {
+      const docLang = $("docLangSel").value || "EN";
+      const paper = $("paperSizeSel").value || "A4";
+      const studio = $("studioNameInp").value.trim() || "[Studio Name]";
+      const loc = $("locationInp").value.trim();
+      const client = $("clientNameInp").value.trim() || "[Client Full Name]";
+      const dob = $("clientDobInp").value || "—";
+      const phone = $("clientPhoneInp").value.trim() || "—";
+      const email = $("clientEmailInp").value.trim() || "—";
+      const addr = state.profile === "photo" ? ($("addressCountryInp").value.trim() || "—") : "";
+      const witness = $("witnessInp").value.trim() || "—";
+      const guardian = $("guardianInp").value.trim();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      let specific = "";
+      if (state.profile === "photo") {
+        specific = ($("aiClauseSel").value === "no_ai" ? "NO GENERATIVE AI TRAINING" : "Enhanced Stock & Biometric Permitted");
+      } else {
+        const exp = $("lotExpiryInp").value || "—";
+        specific = "Needle: " + ($("needleLotInp").value.trim() || "—") + " (Exp " + exp + ") | Ink: " + ($("inkLotInp").value.trim() || "—");
+        if ($("enableHealthChecklist").checked) {
+          const fl = [];
+          if ($("hkSober").checked) fl.push("18+/Sober/Fed");
+          if ($("hkAllergy").checked) fl.push("Allergy");
+          if ($("hkThinner").checked) fl.push("BloodThinners");
+          if ($("hkCondition").checked) fl.push("ConditionFlag");
+          specific += " | Self-Intake: [" + (fl.join(", ") || "None") + "]";
+        }
+      }
+
+      const bodyEn = $("customTermsInp").value.trim() || DEFAULT_EN_CLAUSES.photo_std;
+      const locDict = LOCAL_TRANSLATIONS[docLang];
+      const bodyLocal = (docLang !== "EN" && locDict) ? (state.profile === "photo" ? locDict.photo : locDict.tattoo) : "";
+
+      const roundedSig = state.sigStrokes.map(st => st.map(p => [Math.round(p.x), Math.round(p.y)]));
+      const canonical = JSON.stringify({
+        v: "rv-doc-1.3",
+        profile: state.profile,
+        title: $("docTypeSel").value,
+        paper,
+        lang: docLang,
+        date: todayIso,
+        studio: loc ? (studio + " (" + loc + ")") : studio,
+        client,
+        dob,
+        phone,
+        email,
+        addr,
+        witness,
+        guardian,
+        specific,
+        bodyEn,
+        bodyLocal,
+        sig: roundedSig
+      });
+      const contentSha256 = sha256Hex(canonical);
+      return {
+        docLang, paper, studio, loc, client, dob, phone, email, addr, witness, guardian,
+        todayIso, specific, bodyEn, bodyLocal, contentSha256,
+        serial: "RV-" + todayIso.slice(0, 4) + "-" + contentSha256.slice(0, 6).toUpperCase()
+      };
+    }
+
+    function renderContractPreview() {
+      checkLotExpiry();
+      const d = collectSnapshotData();
+      $("pvTitle").textContent = $("docTypeSel").value || "STUDIO RELEASE";
+      $("pvSubtitle").textContent = "Colibri Labs ReleaseVault v1.3 · 1:1 Record (" + d.paper + ")";
+      $("pvSerial").textContent = "SERIAL: " + d.serial;
+      $("pvDate").textContent = "DATE: " + d.todayIso;
+      $("pvLangBadge").textContent = d.docLang === "EN" ? "LANG: EN" : ("BILINGUAL: EN + " + d.docLang);
+      $("pvStudio").textContent = d.loc ? (d.studio + " (" + d.loc + ")") : d.studio;
+      $("pvArtistStamp").textContent = d.studio;
+      $("pvClient").textContent = d.client + " (DOB: " + d.dob + ")";
+      $("pvContact").textContent = d.phone + " · " + d.email + (d.addr ? (" · " + d.addr) : "");
+      $("pvWitness").textContent = d.witness;
+      if (d.guardian) {
+        $("rowGuardian").style.display = "";
+        $("pvGuardian").textContent = d.guardian;
+      } else {
+        $("rowGuardian").style.display = "none";
+      }
+      $("pvSpecific").textContent = d.specific;
+      $("pvBodyEn").textContent = "EN: " + d.bodyEn;
+      if (d.bodyLocal) {
+        $("pvBodyLocal").style.display = "block";
+        $("pvBodyLocal").textContent = d.docLang + ": " + d.bodyLocal;
+      } else {
+        $("pvBodyLocal").style.display = "none";
+      }
+      $("pvSha256").textContent = d.contentSha256;
+    }
+
+    // Renders a 300-DPI Canvas (A4 2480x3508 or US Letter 2550x3300) using native OS fonts (supports full CJK Hanzi/Kanji/Hangul!)
+    function renderHighResSheetCanvas(d, includeRulerAndIntake) {
+      const isLetter = d.paper === "Letter";
+      const c = document.createElement("canvas");
+      c.width = isLetter ? 2550 : 2480;
+      c.height = isLetter ? 3300 : 3508;
+      const g = c.getContext("2d");
+      const fontStack = 'system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Malgun Gothic", "Noto Sans CJK SC", sans-serif';
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, c.width, c.height);
+
+      g.fillStyle = "#0f172a";
+      g.font = "bold 62px " + fontStack;
+      g.fillText($("docTypeSel").value, 160, 205);
+      g.font = "31px monospace";
+      g.fillStyle = "#475569";
+      g.fillText("SERIAL: " + d.serial + "  |  DATE: " + d.todayIso + "  |  " + (d.docLang === "EN" ? "EN" : ("BILINGUAL EN+" + d.docLang)), 160, 268);
+      g.fillStyle = "#0f172a";
+      g.fillRect(160, 305, c.width - 320, 6);
+
+      const scopeVal = (!includeRulerAndIntake && state.profile === "photo")
+        ? d.specific
+        : d.specific;
+      const rows = [
+        ["Studio / Creator", d.loc ? (d.studio + " (" + d.loc + ")") : d.studio],
+        ["Client / Signer", d.client + " (DOB: " + d.dob + ")"],
+        ["Contact & Residence", d.phone + " · " + d.email + (d.addr ? (" · " + d.addr) : "")],
+        ["Witness / Emergency", d.witness],
+        ["Parent / Guardian", d.guardian || "N/A (Adult 18+)"],
+        [state.profile === "photo" ? "Rights Scope" : "Sterile Lots", scopeVal]
+      ];
+      let y = 400;
+      rows.forEach(function(r) {
+        g.fillStyle = "#f8fafc";
+        g.fillRect(160, y - 46, 620, 80);
+        g.strokeStyle = "#cbd5e1";
+        g.lineWidth = 2;
+        g.strokeRect(160, y - 46, c.width - 320, 80);
+        g.fillStyle = "#334155";
+        g.font = "bold 29px " + fontStack;
+        g.fillText(r[0], 184, y + 5);
+        g.fillStyle = "#0f172a";
+        g.font = "29px " + fontStack;
+        g.fillText(String(r[1]).slice(0, 72), 805, y + 5);
+        y += 90;
+      });
+
+      // Character-aware wrapper so Chinese/Japanese without spaces wrap cleanly too!
+      function drawParaCjkSafe(heading, txt, col) {
+        y += 44;
+        g.fillStyle = col;
+        g.font = "bold 32px " + fontStack;
+        g.fillText(heading, 160, y);
+        y += 50;
+        g.fillStyle = "#0f172a";
+        g.font = "30px " + fontStack;
+        const maxPx = c.width - 330;
+        const tokens = txt.includes(" ") ? txt.split(/(\s+)/) : Array.from(txt);
+        let line = "";
+        for (const tk of tokens) {
+          const cand = line + tk;
+          if (g.measureText(cand).width > maxPx && line.trim()) {
+            g.fillText(line.trim(), 160, y);
+            line = tk.trimStart();
+            y += 45;
+          } else {
+            line = cand;
+          }
+        }
+        if (line.trim()) {
+          g.fillText(line.trim(), 160, y);
+          y += 52;
+        }
+      }
+
+      drawParaCjkSafe("AUTHORITATIVE TERMS (ENGLISH):", d.bodyEn, "#0f172a");
+      if (d.bodyLocal) drawParaCjkSafe("CLIENT LANGUAGE TRANSLATION (" + d.docLang + "):", d.bodyLocal, "#0d9488");
+
+      const sigY = Math.max(y + 36, c.height - 540);
+      g.drawImage($("sigCanvas"), 160, sigY, 880, 206);
+      g.strokeStyle = "#0f172a";
+      g.lineWidth = 2.5;
+      g.strokeRect(160, sigY, 880, 206);
+      g.fillStyle = "#0f172a";
+      g.font = "bold 28px " + fontStack;
+      g.fillText("Client / Model / Guardian Signature", 160, sigY + 248);
+      g.fillText("Studio & Witness: " + d.studio, 1120, sigY + 145);
+
+      if (includeRulerAndIntake) {
+        // Exact 100.0 mm physical bar at 300 DPI: 100 / 25.4 * 300 = 1181.102 px!
+        const rulerY = c.height - 205;
+        const barPx = 1181.1;
+        g.strokeStyle = "#0f172a";
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(160, rulerY);
+        g.lineTo(160 + barPx, rulerY);
+        g.moveTo(160, rulerY - 16);
+        g.lineTo(160, rulerY + 16);
+        g.moveTo(160 + barPx, rulerY - 16);
+        g.lineTo(160 + barPx, rulerY + 16);
+        g.stroke();
+        g.fillStyle = "#475569";
+        g.font = "25px " + fontStack;
+        g.fillText("100.0 mm 1:1 Scale Check (Print at 100% Actual Size)", 160 + barPx + 28, rulerY + 9);
+      }
+
+      g.fillStyle = "#334155";
+      g.font = "25px monospace";
+      g.fillText("CONTENT SNAPSHOT SHA-256: " + d.contentSha256, 160, c.height - 125);
+      g.fillStyle = "#64748b";
+      g.font = "24px " + fontStack;
+      g.fillText("Colibri Labs ReleaseVault v1.3 · 1:1 Printable Record (" + c.width + "x" + c.height + " @ 300 DPI) · Give copy to signer.", 160, c.height - 78);
+      return c;
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      const b64 = dataUrl.split(",")[1];
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function generatePdfBytes() {
+      VectorPDF.installFromBase64(NOTO_GLYPHS_B64);
+      const d = collectSnapshotData();
+      const isLetter = d.paper === "Letter";
+      const W = isLetter ? 612 : 595.276;
+      const H = isLetter ? 792 : 841.89;
+
+      // Check if all characters exist in embedded Type-3 Noto Sans (Latin/Cyrillic/European);
+      // if CJK (ZH/JA/KO) or custom Unicode is present, seamlessly wrap 300-DPI native-font sheet in %PDF-1.7!
+      const allText = [$("docTypeSel").value, d.studio, d.loc, d.client, d.dob, d.phone, d.email, d.addr, d.witness, d.guardian, d.specific, d.bodyEn, d.bodyLocal].join(" ");
+      if (!VectorPDF.hasAllGlyphs(allText)) {
+        const c = renderHighResSheetCanvas(d, true);
+        const jpgBytes = dataUrlToBytes(c.toDataURL("image/jpeg", 0.92));
+        return { bytes: VectorPDF.writeJpegPagePdf(jpgBytes, c.width, c.height, W, H), serial: d.serial };
+      }
+
+      const M = 40;
+      const contentW = W - M * 2;
+      const items = [];
+      let y = 44;
+
+      items.push({ type: "text", x: M, y, pt: 15.5, color: "#0f172a", text: $("docTypeSel").value });
+      items.push({ type: "text", x: W - M - 165, y: y - 2, pt: 8.5, color: "#475569", text: "SERIAL: " + d.serial });
+      y += 14;
+      items.push({ type: "text", x: M, y, pt: 9, color: "#475569", text: "Colibri Labs ReleaseVault v1.3 - 1:1 Printable Studio Record (" + d.paper + ")" });
+      items.push({ type: "text", x: W - M - 165, y, pt: 8.5, color: "#475569", text: "DATE: " + d.todayIso + " | " + (d.docLang === "EN" ? "EN" : ("EN+" + d.docLang)) });
+      y += 10;
+      items.push({ type: "line", x: M, y, x2: W - M, weight: 1.4, color: "#0f172a" });
+      y += 16;
+
+      const rows = [
+        ["Studio / Creator", d.loc ? (d.studio + " (" + d.loc + ")") : d.studio],
+        ["Client / Signer", d.client + "   |   DOB: " + d.dob],
+        ["Contact & Address", d.phone + "   |   " + d.email + (d.addr ? ("   |   " + d.addr) : "")],
+        ["Witness / Emergency", d.witness]
+      ];
+      if (d.guardian) rows.push(["Parent / Guardian", d.guardian]);
+      rows.push(["Scope / Lots", d.specific]);
+
+      for (const [k, val] of rows) {
+        const valLines = VectorPDF.wrapLines(val, 9.2, contentW - 132);
+        const rowH = Math.max(20, valLines.length * 12 + 8);
+        items.push({ type: "rect", x: M, y: y - 11, w: 122, h: rowH, fill: "#f8fafc" });
+        items.push({ type: "strokeRect", x: M, y: y - 11, w: contentW, h: rowH, weight: 0.6, color: "#cbd5e1" });
+        items.push({ type: "text", x: M + 6, y: y + 2, pt: 8.8, color: "#334155", text: k });
+        valLines.forEach((ln, idx) => {
+          items.push({ type: "text", x: M + 128, y: y + 2 + idx * 12, pt: 9.2, color: "#0f172a", text: ln });
+        });
+        y += rowH;
+      }
+
+      y += 14;
+      items.push({ type: "text", x: M, y, pt: 9.5, color: "#0f172a", text: "AUTHORITATIVE TERMS (ENGLISH):" });
+      y += 13;
+      const enLines = VectorPDF.wrapLines(d.bodyEn, 9.2, contentW - 12);
+      for (const ln of enLines) {
+        items.push({ type: "text", x: M + 6, y, pt: 9.2, color: "#1e293b", text: ln });
+        y += 12.2;
+      }
+
+      if (d.bodyLocal) {
+        y += 8;
+        items.push({ type: "text", x: M, y, pt: 9.5, color: "#0d9488", text: "CLIENT LANGUAGE TRANSLATION (" + d.docLang + "):" });
+        y += 13;
+        const locLines = VectorPDF.wrapLines(d.bodyLocal, 9.2, contentW - 12);
+        for (const ln of locLines) {
+          items.push({ type: "text", x: M + 6, y, pt: 9.2, color: "#1e293b", text: ln });
+          y += 12.2;
+        }
+      }
+
+      if (y > H - 150) {
+        throw new Error("Content exceeds 1-page layout; shorten custom terms to fit on 1 sheet.");
+      }
+
+      const sigTop = Math.max(y + 16, H - 155);
+      const sigBoxW = 225, sigBoxH = 54;
+      items.push({ type: "strokeRect", x: M, y: sigTop, w: sigBoxW, h: sigBoxH, weight: 0.7, color: "#94a3b8" });
+      state.sigStrokes.forEach(st => {
+        if (st.length >= 2) {
+          const pts = st.map(p => ({
+            x: M + (p.x / 600) * sigBoxW,
+            y: sigTop + (p.y / 140) * sigBoxH
+          }));
+          items.push({ type: "polyline", points: pts, weight: 1.35, color: "#0f172a" });
+        }
+      });
+      items.push({ type: "text", x: M, y: sigTop + sigBoxH + 12, pt: 8.5, color: "#334155", text: "Client / Model / Guardian Signature" });
+
+      const rightX = M + 260;
+      items.push({ type: "line", x: rightX, y: sigTop + sigBoxH, x2: W - M, weight: 0.8, color: "#0f172a" });
+      items.push({ type: "text", x: rightX + 4, y: sigTop + sigBoxH - 8, pt: 10, color: "#0f172a", text: d.studio });
+      items.push({ type: "text", x: rightX, y: sigTop + sigBoxH + 12, pt: 8.5, color: "#334155", text: "Studio & Independent Witness Sign-Off" });
+
+      const rulerY = H - 52;
+      const mm100 = 283.465;
+      items.push({ type: "line", x: M, y: rulerY, x2: M + mm100, weight: 1.1, color: "#0f172a" });
+      items.push({ type: "line", x: M, y: rulerY - 4, x2: M, y2: rulerY + 4, weight: 1.1, color: "#0f172a" });
+      items.push({ type: "line", x: M + mm100, y: rulerY - 4, x2: M + mm100, y2: rulerY + 4, weight: 1.1, color: "#0f172a" });
+      items.push({ type: "text", x: M + mm100 + 8, y: rulerY + 3, pt: 7.8, color: "#475569", text: "100.0 mm 1:1 Scale Check (Print at 100% Actual Size)" });
+
+      items.push({ type: "text", x: M, y: H - 30, pt: 7.6, color: "#334155", text: "CONTENT SNAPSHOT SHA-256: " + d.contentSha256 });
+      items.push({ type: "text", x: M, y: H - 19, pt: 7.3, color: "#64748b", text: "Informational template sample (not legal advice). Hand or send a copy to the signer immediately upon execution." });
+
+      return { bytes: VectorPDF.writeOnePage({ w: W, h: H, items }), serial: d.serial };
+    }
+
+    function downloadVectorPdf() {
+      $("pdfErrorBox").classList.remove("show");
+      try {
+        const res = generatePdfBytes();
+        const blob = new Blob([res.bytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = res.serial + "-ReleaseVault.pdf";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast(I18N.msgPdfOk, false);
+      } catch (err) {
+        $("pdfErrorBox").textContent = err.message;
+        $("pdfErrorBox").classList.add("show");
+      }
+    }
+
+    function exportStockJpeg() {
+      const d = collectSnapshotData();
+      const c = renderHighResSheetCanvas(d, false);
+      const a = document.createElement("a");
+      a.download = d.serial + "-Stock-Release-300DPI.jpg";
+      a.href = c.toDataURL("image/jpeg", 0.92);
+      a.click();
+      showToast(I18N.msgJpgOk, false);
+    }
+
+    function drawQrOnCanvas(canvasEl, text) {
+      const qr = QREncoder.encodeMatrix(text);
+      const ctx = canvasEl.getContext("2d");
+      const quiet = 4;
+      const total = qr.size + quiet * 2;
+      const scale = Math.max(4, Math.floor(280 / total));
+      canvasEl.width = total * scale;
+      canvasEl.height = total * scale;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      ctx.fillStyle = "#090d0c";
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        }
+      }
+      return qr;
+    }
+
+    function updateQrOutput() {
+      const raw = {
+        n: $("qrName").value,
+        d: $("qrDob").value,
+        e: $("qrEmail").value,
+        t: $("qrPhone").value,
+        c: $("qrContact").value,
+        g: $("qrGuardian").value
+      };
+      state.currentWire = null;
+      try {
+        const m = RV1.measure(raw, true);
+        const pct = Math.min(100, Math.round((m.qrBytes / 350) * 100));
+        $("qrMeterFill").style.width = pct + "%";
+        $("qrMeterFill").classList.toggle("over", !m.withinBudget);
+        $("qrMeterLabel").textContent = "RV1 Wire: " + m.qrBytes + " / 350 B";
+        $("qrRatioLabel").textContent = "UTF-8: " + m.rawBytes + " B → RFC1950 zlib: " + m.zlibBytes + " / 259 B";
+
+        if (!m.withinBudget) {
+          $("qrCanvas").style.display = "none";
+          const blk = $("qrBlockedMsg");
+          blk.style.display = "block";
+          blk.textContent = I18N.msgOver.replace("{n}", String(m.qrBytes));
+          $("qrStageCaption").textContent = "Blocked at " + m.qrBytes + " B (Max 350 B)";
+          $("rv1TokenOut").textContent = "OVER_LIMIT (" + m.qrBytes + " > 350 bytes) — QR hidden to guarantee fast optical scan.";
+          $("rv1DecodedOut").textContent = "";
+          return;
+        }
+
+        $("qrBlockedMsg").style.display = "none";
+        $("qrCanvas").style.display = "block";
+        const qr = drawQrOnCanvas($("qrCanvas"), m.wire);
+        state.currentWire = m.wire;
+        $("qrStageCaption").textContent = "RV1 · " + m.qrBytes + " B · QR v" + qr.version + "-M (" + qr.size + "×" + qr.size + ")";
+        $("rv1TokenOut").textContent = m.wire;
+        const roundtrip = RV1.decode(m.wire);
+        $("rv1DecodedOut").textContent = "Verified NFC + Adler32 Round-Trip → " + JSON.stringify(roundtrip);
+      } catch (err) {
+        $("qrCanvas").style.display = "none";
+        const blk = $("qrBlockedMsg");
+        blk.style.display = "block";
+        blk.textContent = I18N.msgErrReq + err.message;
+        $("qrStageCaption").textContent = "Validation: " + err.message;
+        $("rv1TokenOut").textContent = "";
+        $("rv1DecodedOut").textContent = "";
+      }
+    }
+
+    function applyRv1TokenToForm(tokenStr) {
+      try {
+        const obj = RV1.decode(tokenStr.trim());
+        $("clientNameInp").value = obj.n;
+        $("clientDobInp").value = obj.d;
+        $("clientEmailInp").value = obj.e;
+        $("clientPhoneInp").value = obj.t;
+        $("witnessInp").value = obj.c;
+        $("guardianInp").value = obj.g;
+        renderContractPreview();
+        switchTab("generator");
+        showToast(I18N.msgRv1Ok, false);
+      } catch (err) {
+        showToast(I18N.msgRv1Bad + err.message, false);
+      }
+    }
+
+    function copyTextSafe(txt) {
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => execCopy(txt));
+      } else execCopy(txt);
+    }
+    function execCopy(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
+      document.querySelectorAll("[data-goto-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.getAttribute("data-goto-tab"))));
+
+      $("profPhotoBtn").addEventListener("click", () => setProfile("photo"));
+      $("profTattooBtn").addEventListener("click", () => setProfile("tattoo"));
+
+      $("docTypeSel").addEventListener("change", function() {
+        updateGuardianVisibility();
+        renderContractPreview();
+      });
+      $("aiClauseSel").addEventListener("change", function() {
+        syncDefaultTerms();
+        renderContractPreview();
+      });
+      $("customTermsInp").addEventListener("input", function() {
+        state.termsEditedManually = true;
+        renderContractPreview();
+      });
+      $("enableHealthChecklist").addEventListener("change", function() {
+        $("healthTogglesBox").style.display = this.checked ? "grid" : "none";
+        renderContractPreview();
+      });
+
+      populateDocTypes();
+      syncDefaultTerms();
+      initSignaturePad();
+
+      [
+        "paperSizeSel","docLangSel","studioNameInp","locationInp","clientNameInp",
+        "clientDobInp","clientPhoneInp","clientEmailInp","witnessInp","guardianInp",
+        "addressCountryInp","needleLotInp","lotExpiryInp","inkLotInp",
+        "hkSober","hkAllergy","hkThinner","hkCondition"
+      ].forEach(id => {
+        const el = $(id);
+        if (el) {
+          el.addEventListener("input", renderContractPreview);
+          el.addEventListener("change", renderContractPreview);
+        }
+      });
+
+      $("applyRv1Btn").addEventListener("click", () => applyRv1TokenToForm($("rv1ImportInput").value));
+
+      $("repeatSessionBtn").addEventListener("click", function() {
+        state.undoSnapshot = {
+          n: $("clientNameInp").value, d: $("clientDobInp").value,
+          p: $("clientPhoneInp").value, e: $("clientEmailInp").value,
+          a: $("addressCountryInp").value, w: $("witnessInp").value,
+          g: $("guardianInp").value, strokes: JSON.parse(JSON.stringify(state.sigStrokes))
+        };
+        $("clientNameInp").value = "";
+        $("clientDobInp").value = "";
+        $("clientPhoneInp").value = "";
+        $("clientEmailInp").value = "";
+        $("addressCountryInp").value = "";
+        $("witnessInp").value = "";
+        $("guardianInp").value = "";
+        $("hkAllergy").checked = false;
+        $("hkThinner").checked = false;
+        $("hkCondition").checked = false;
+        state.sigStrokes = [];
+        if (window._redrawSig) window._redrawSig();
+        const expired = checkLotExpiry();
+        renderContractPreview();
+        showToast(expired ? I18N.msgClearExp : I18N.msgClearOk, true);
+      });
+
+      $("toastUndoBtn").addEventListener("click", function() {
+        if (!state.undoSnapshot) return;
+        const s = state.undoSnapshot;
+        $("clientNameInp").value = s.n; $("clientDobInp").value = s.d;
+        $("clientPhoneInp").value = s.p; $("clientEmailInp").value = s.e;
+        $("addressCountryInp").value = s.a; $("witnessInp").value = s.w;
+        $("guardianInp").value = s.g; state.sigStrokes = s.strokes;
+        if (window._redrawSig) window._redrawSig();
+        renderContractPreview();
+        $("appToast").classList.remove("show");
+      });
+
+      $("downloadVectorPdfBtn").addEventListener("click", downloadVectorPdf);
+      $("exportJpegBtn").addEventListener("click", exportStockJpeg);
+      $("printPdfBtn").addEventListener("click", () => window.print());
+
+      $("openInviteQrBtn").addEventListener("click", function() {
+        drawQrOnCanvas($("inviteQrCanvas"), I18N.prefillUrl);
+        $("inviteModal").classList.add("show");
+      });
+      $("closeInviteModalBtn").addEventListener("click", () => $("inviteModal").classList.remove("show"));
+      $("inviteModal").addEventListener("click", function(e) {
+        if (e.target === $("inviteModal")) $("inviteModal").classList.remove("show");
+      });
+
+      ["qrName","qrDob","qrPhone","qrEmail","qrContact","qrGuardian"].forEach(id => {
+        $(id).addEventListener("input", updateQrOutput);
+        $(id).addEventListener("change", updateQrOutput);
+      });
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const p = QR_PRESETS[btn.getAttribute("data-preset")];
+          if (!p) return;
+          $("qrName").value = p.n; $("qrDob").value = p.d;
+          $("qrEmail").value = p.e; $("qrPhone").value = p.t;
+          $("qrContact").value = p.c; $("qrGuardian").value = p.g;
+          updateQrOutput();
+        });
+      });
+
+      $("sendToFormBtn").addEventListener("click", function() {
+        if (!state.currentWire) {
+          showToast(I18N.msgFix350, false);
+          return;
+        }
+        $("rv1ImportInput").value = state.currentWire;
+        applyRv1TokenToForm(state.currentWire);
+      });
+      $("copyRv1Btn").addEventListener("click", function() {
+        if (!state.currentWire) return;
+        copyTextSafe(state.currentWire);
+        showToast(I18N.msgCopied, false);
+      });
+      $("downloadQrBtn").addEventListener("click", function() {
+        if (!state.currentWire) return;
+        const a = document.createElement("a");
+        a.download = "ReleaseVault-Client-RV1.png";
+        a.href = $("qrCanvas").toDataURL("image/png");
+        a.click();
+      });
+
+      renderContractPreview();
+      updateQrOutput();
+
+      const h = (location.hash || "").replace(/^#\/?/, "");
+      if (h === "prefill" || h === "get" || h === "legal" || h === "generator") switchTab(h);
+    });
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('../sw.js').catch(function() {});
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

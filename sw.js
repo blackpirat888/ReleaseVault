@@ -1,4 +1,4 @@
-const CACHE_NAME = 'colibri-releasevault-v1.2';
+const CACHE_NAME = 'colibri-releasevault-v1.3';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,12 @@ const ASSETS = [
   './de/index.html',
   './es/',
   './es/index.html',
+  './zh/',
+  './zh/index.html',
+  './ja/',
+  './ja/index.html',
+  './ko/',
+  './ko/index.html',
   './get/',
   './get/index.html',
   './legal/',

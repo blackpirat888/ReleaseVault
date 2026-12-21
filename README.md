@@ -18,14 +18,16 @@
   <a href="https://blackpirat888.github.io/"><img src="https://img.shields.io/badge/COLIBRI_LABS-ALL_APPS-D4A73A?style=for-the-badge&labelColor=111615" alt="All Colibri Labs Apps" /></a>
 </p>
 
+**🌍 Web Studio in 7 Languages:** [EN](https://blackpirat888.github.io/ReleaseVault/) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/) · [DE](https://blackpirat888.github.io/ReleaseVault/de/) · [ES](https://blackpirat888.github.io/ReleaseVault/es/) · [中文](https://blackpirat888.github.io/ReleaseVault/zh/) · [日本語](https://blackpirat888.github.io/ReleaseVault/ja/) · [한국어](https://blackpirat888.github.io/ReleaseVault/ko/)
+
 ---
 
 ### Ecosystem & Store Links
 
 | Product | Platform | Status | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **ReleaseVault Web Studio (`v1.2`)** | Desktop & Mobile Browser (`EN`/`RU`/`DE`/`ES` + 9 contract langs) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/) · [DE](https://blackpirat888.github.io/ReleaseVault/de/) · [ES](https://blackpirat888.github.io/ReleaseVault/es/) |
-| **Air-Gapped Client `#prefill` QR** | Browser PWA (`Service Worker` Offline Cache) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/#prefill) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/#prefill) · [DE](https://blackpirat888.github.io/ReleaseVault/de/#prefill) · [ES](https://blackpirat888.github.io/ReleaseVault/es/#prefill) |
+| **ReleaseVault Web Studio (`v1.3`)** | Desktop & Mobile Browser (`EN`/`RU`/`DE`/`ES`/`ZH`/`JA`/`KO` + 12 contract langs) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/) · [DE](https://blackpirat888.github.io/ReleaseVault/de/) · [ES](https://blackpirat888.github.io/ReleaseVault/es/) · [中文](https://blackpirat888.github.io/ReleaseVault/zh/) · [日本語](https://blackpirat888.github.io/ReleaseVault/ja/) · [한국어](https://blackpirat888.github.io/ReleaseVault/ko/) |
+| **Air-Gapped Client `#prefill` QR** | Browser PWA (`Service Worker` Offline Cache) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/#prefill) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/#prefill) · [DE](https://blackpirat888.github.io/ReleaseVault/de/#prefill) · [ES](https://blackpirat888.github.io/ReleaseVault/es/#prefill) · [中文](https://blackpirat888.github.io/ReleaseVault/zh/#prefill) · [日本語](https://blackpirat888.github.io/ReleaseVault/ja/#prefill) · [한국어](https://blackpirat888.github.io/ReleaseVault/ko/#prefill) |
 | **ReleaseVault Mobile Studio** *(iOS & iPadOS)* | iPhone & iPad (`app.colibrilabs.releasevault`) | 🟡 **In Development** *(Wave-2 Flagship · Jan 2027 — 3 free releases, `$14.99` once)* | [Release Status (`/ReleaseVault/get/`)](https://blackpirat888.github.io/ReleaseVault/get/) |
 | **ReleaseVault Mobile Studio** *(Android)* | Android (`app.colibrilabs.releasevault`) | 🟡 **In Development** *(Wave-2 Flagship · Jan 2027 — 3 free releases, `$12.99` once)* | [Release Status (`/ReleaseVault/get/`)](https://blackpirat888.github.io/ReleaseVault/get/) |
 | **Official Legal Page** | Unified Web + Mobile Privacy & Terms | 🟢 **Live** | [https://blackpirat888.github.io/ReleaseVault/legal/](https://blackpirat888.github.io/ReleaseVault/legal/) |

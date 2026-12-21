@@ -24,8 +24,8 @@
 
 | Product | Platform | Status | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **ReleaseVault Web Studio (`v1.1`)** | Desktop & Mobile Browser (`EN` / `RU` + 9 contract langs) | 🟢 **Live (`$0` Free)** | [https://blackpirat888.github.io/ReleaseVault/](https://blackpirat888.github.io/ReleaseVault/) |
-| **Air-Gapped Client `#prefill` QR** | Browser PWA (`Service Worker` Offline Cache) | 🟢 **Live (`$0` Free)** | [https://blackpirat888.github.io/ReleaseVault/#prefill](https://blackpirat888.github.io/ReleaseVault/#prefill) |
+| **ReleaseVault Web Studio (`v1.2`)** | Desktop & Mobile Browser (`EN`/`RU`/`DE`/`ES` + 9 contract langs) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/) · [DE](https://blackpirat888.github.io/ReleaseVault/de/) · [ES](https://blackpirat888.github.io/ReleaseVault/es/) |
+| **Air-Gapped Client `#prefill` QR** | Browser PWA (`Service Worker` Offline Cache) | 🟢 **Live (`$0` Free)** | [EN](https://blackpirat888.github.io/ReleaseVault/#prefill) · [RU](https://blackpirat888.github.io/ReleaseVault/ru/#prefill) · [DE](https://blackpirat888.github.io/ReleaseVault/de/#prefill) · [ES](https://blackpirat888.github.io/ReleaseVault/es/#prefill) |
 | **ReleaseVault Mobile Studio** *(iOS & iPadOS)* | iPhone & iPad (`app.colibrilabs.releasevault`) | 🟡 **In Development** *(Wave-2 Flagship · Jan 2027 — 3 free releases, `$14.99` once)* | [Release Status (`/ReleaseVault/get/`)](https://blackpirat888.github.io/ReleaseVault/get/) |
 | **ReleaseVault Mobile Studio** *(Android)* | Android (`app.colibrilabs.releasevault`) | 🟡 **In Development** *(Wave-2 Flagship · Jan 2027 — 3 free releases, `$12.99` once)* | [Release Status (`/ReleaseVault/get/`)](https://blackpirat888.github.io/ReleaseVault/get/) |
 | **Official Legal Page** | Unified Web + Mobile Privacy & Terms | 🟢 **Live** | [https://blackpirat888.github.io/ReleaseVault/legal/](https://blackpirat888.github.io/ReleaseVault/legal/) |

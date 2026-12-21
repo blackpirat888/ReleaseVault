@@ -1,39 +1,51 @@
-const CACHE_NAME = 'colibrilabs-releasevault-v1.1.0';
+const CACHE_NAME = 'colibri-releasevault-v1.2';
 const ASSETS = [
   './',
   './index.html',
+  './ru/',
+  './ru/index.html',
+  './de/',
+  './de/index.html',
+  './es/',
+  './es/index.html',
   './get/',
   './get/index.html',
   './legal/',
   './legal/index.html',
-  './manifest.webmanifest',
+  './assets/rv-core.js',
   './assets/mark.svg',
-  './assets/banner.png'
+  './manifest.webmanifest'
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
+self.addEventListener('install', event => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith('colibrilabs-releasevault-') && k !== CACHE_NAME)
-          .map((k) => caches.delete(k))
-      )
-    )
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+  reqUrl.hash = '';
+  const cleanKey = reqUrl.toString();
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || fetch(event.request))
+    caches.match(cleanKey).then(cached => cached || caches.match(event.request)).then(res => {
+      return res || fetch(event.request).then(netRes => {
+        if (netRes && netRes.status === 200) {
+          const clone = netRes.clone();
+          caches.open(CACHE_NAME).then(c => c.put(cleanKey, clone));
+        }
+        return netRes;
+      });
+    })
   );
 });
